@@ -52,7 +52,7 @@ function Calculator() {
       
     }
     function onClickBtn(value) {
-        console.log("button clicked");
+        console.log("opt button clicked");
        
         
       return () =>{
@@ -66,19 +66,27 @@ function Calculator() {
         }
         else{
         setOperandA(currentNum);
+        setCurrentNum('');
         }
         
       }
         
     }
      function onClickBtnOperand(value) {
-        console.log("button clicked");
-        
-        if(operator === '') {
-          setOperandA(currentValue);
+        console.log("num button clicked",currentNum,"operandA",operandA);
+        const num  = `${currentNum}${value}`;
+        if(operandA) {
+          if(!operandB){
+            setOperandB(value);
+            setCurrentNum(value);
+          }
+          else{
+            setCurrentNum(num);
+            setOperandB(num);
+          }
         }
-        else{
-          setOperandB(currentValue);
+        else {
+          setCurrentNum(num);
         }
         
 
@@ -86,16 +94,18 @@ function Calculator() {
   return (
     <div>
       <Input value={currentNum} placeholder='enter' onInput={onInputChange}/>
-        <div>
+        <div style={{display:"flex",gap:"10px",alignItems:"center",justifyContent:"center"}}>
        {operators.map((operators,idx)=>{
         return <Button key={idx} label={operators} onClick={onClickBtn(operators)}/>
        })}
-       select operator: {operator}
+      
         </div>
-        <div>
+         select operator: {operator}
+        <div style={{display:"flex",gap:"5px",alignItems:"center",justifyContent:"center"}}>
         {[...nums].map((_,idx)=>
         { return <Button key={idx} label={idx} onClick={onClickBtnOperand}/>})}
         </div>
+        
 
     </div>
   )
